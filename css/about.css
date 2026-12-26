@@ -1,0 +1,31 @@
+#about{grid-template-columns:minmax(0,1fr);gap:clamp(32px,4vw,56px)}
+#about .text{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(28px,4vw,64px);align-items:start}
+#about .text h2{grid-column:1/-1;font-size:clamp(52px,9vw,136px);margin:0 0 8px}
+#about .text p{border-top:6px solid #21142e;padding-top:16px;font-size:19px}
+#about .text p:first-of-type{font-size:clamp(19px,1.6vw,23px);line-height:1.45}
+#demo-about{grid-column:1/-1;margin-inline:calc(var(--gut)*-1);height:clamp(560px,44vw,720px);overflow:hidden}
+#demo-about canvas{width:100%;height:100%;min-height:0}
+#about table,#about caption{display:block}
+#about caption{font-size:clamp(28px,3vw,40px);padding-bottom:16px}
+#about tbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,.7fr);gap:10px}
+#about tr{display:block;position:relative;border:2px solid #21142e;border-top-width:8px;padding:16px 18px 20px;transition:background-color .25s,color .25s,transform .25s}
+#about th,#about td{display:block;width:auto;border:0;padding:0}
+#about th{font-size:21px;font-weight:800;line-height:1.2;margin-bottom:10px;padding-right:22px}
+#about td b{font-size:19px;line-height:1.25;margin-bottom:6px}
+#about tr[tabindex]{cursor:pointer}
+#about tr.about-on{background:#21142e;color:#fff3da}
+#about tr.about-on::after{content:"";position:absolute;right:16px;top:16px;width:12px;height:12px;background:#f6c22d}
+#about tr.about-now{transform:translateY(-8px)}
+#about tr.about-now::after{width:22px;height:22px}
+#about tr:focus-visible{outline:4px solid #21142e;outline-offset:4px}
+#contact .mail{display:inline-block;padding:4px 0}
+#contact .mail.about-broken{color:transparent;text-decoration-color:transparent}
+.about-burst{position:absolute;pointer-events:none;z-index:6;min-height:0}
+@media(max-width:980px){
+  #about .text{grid-template-columns:minmax(0,1fr)}
+  #about tbody{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:759px){#demo-about{height:920px}}
+@media(max-width:600px){#about tbody{grid-template-columns:minmax(0,1fr)}}
+#contact .intro h2{font-size:clamp(52px,9vw,136px)}
+#contact .intro p a:not(.mail){display:inline-block;min-height:44px;padding:8px 0;font-weight:600}

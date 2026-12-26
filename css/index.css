@@ -1,0 +1,34 @@
+/* Work: the list is the table of contents, the poster follows it. */
+#work{grid-template-columns:minmax(0,1fr) minmax(0,40%);gap:28px clamp(28px,3.5vw,64px);--index-line:#21142e}
+#work>h2{grid-column:1/-1}
+#work .index-poster{position:sticky;top:16px;align-self:start;aspect-ratio:6/7;max-height:calc(100vh - 32px);width:100%}
+#work .index-poster canvas{width:100%;height:100%;min-height:0}
+
+#work .index a{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:24px 18px;min-height:128px;align-content:center;border-color:var(--index-line);outline-color:var(--index-line);transition:color 0s linear .12s}
+#work .index b{grid-column:1/-1}
+#work .index a>span:not(.index-fill){grid-column:1}
+#work .index i{grid-column:2;white-space:nowrap}
+#work .index-fill{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+#work .index-fill i{position:absolute;width:31px;height:31px;transform:scale(0);transition:transform .16s cubic-bezier(.3,.7,.3,1)}
+#work .index-on .index-fill i{transform:scale(1)}
+#work .index a.index-on b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.14em}
+#work .index-c0 .index-fill i{background:#c93a22}
+#work .index-c1 .index-fill i{background:#f4a48f}
+#work .index-c2 .index-fill i{background:#2450a8}
+#work .index-c3 .index-fill i{background:#2b1b4d}
+#work .index-c4 .index-fill i{background:#f6c22d}
+#work .index-c5 .index-fill i{background:#ef7f4d}
+#work .index a.index-c0.index-on,#work .index a.index-c2.index-on{color:#fff}
+#work .index a.index-c3.index-on{color:#fff3da}
+#work .index a.index-c1.index-on,#work .index a.index-c4.index-on,#work .index a.index-c5.index-on{color:#21142e}
+#work .index-thumb{display:none}
+
+@media(max-width:980px){
+  #work{grid-template-columns:minmax(0,1fr)}
+  #work .index-poster{display:none}
+  #work .index a{grid-template-columns:minmax(0,1fr) clamp(84px,22vw,132px);grid-template-rows:auto auto auto;column-gap:16px;padding:18px 10px}
+  #work .index b{grid-column:1}
+  #work .index i{grid-column:1;white-space:normal}
+  #work .index-thumb{display:block;grid-column:2;grid-row:1/4;align-self:center;width:100%;height:auto;min-height:0;aspect-ratio:6/7}
+}
+@media(prefers-color-scheme:dark){#work{--index-line:#fff3da}}

@@ -1,0 +1,153 @@
+#demo-phone{--bw:clamp(420px,39vw,600px);--gh:calc(var(--bw)*.2968);background:#141034;color:#fff3da;min-height:780px;display:grid;grid-template-columns:var(--bw) minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--gh);column-gap:clamp(84px,8vw,130px);padding:44px max(2.5vw,18px) 0}
+#demo-phone h3{font-size:19px;margin:0;line-height:1.15}
+#demo-phone ul{list-style:none}
+#demo-phone .ph-sky{position:absolute;inset:0 0 var(--gh);background:#2b1b4d;overflow:hidden}
+#demo-phone .ph-hills{position:absolute;left:0;bottom:0;width:100%;height:300px}
+#demo-phone .ph-moon{position:absolute;left:calc(var(--bw) + 1vw);top:34px;width:104px;height:104px;border-radius:50%;background:#f8e9c8}
+#demo-phone .ph-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;fill:none;stroke-linejoin:round}
+#demo-phone .ph-base{stroke:#fff3da;stroke-width:3}
+#demo-phone .ph-wave{stroke:#f6c22d;stroke-width:5;stroke-linecap:round}
+#demo-phone.ph-loud .ph-wave{stroke:#ef7f4d}
+
+/* the building */
+#demo-phone .ph-house{position:relative;grid-area:1/1/3/2;align-self:end;width:var(--bw);aspect-ratio:620/760;z-index:1}
+#demo-phone .ph-house>svg{display:block;width:100%;height:100%;overflow:visible}
+#demo-phone .ph-room{position:absolute;width:30.65%;height:17.1%;padding:0;border:4px solid transparent;background:none;color:#21142e;display:block;transform:none}
+#demo-phone .ph-room span{position:absolute;left:0;top:0;background:#fff3da;color:#21142e;padding:4px 8px 5px;font-size:15px;line-height:1.15;font-weight:800}
+#demo-phone .ph-room:hover{border-color:#fff}
+#demo-phone .ph-room[aria-pressed=true]{border-color:#21142e;background:none}
+#demo-phone .ph-room[aria-pressed=true] span{background:#21142e;color:#f6c22d}
+#demo-phone .ph-room:focus-visible{outline:4px solid #fff;outline-offset:0}
+#demo-phone .ph-armup,#demo-phone .call .ph-armdown{display:none}
+#demo-phone .call .ph-armup{display:block}
+#demo-phone .ph-gas{opacity:0;transition:opacity .5s}
+#demo-phone.ph-leak .ph-gas{opacity:1}
+#demo-phone .ph-door{transform-origin:582px 0;transform:scaleX(.25);transition:transform .3s}
+#demo-phone.ph-a.ph-leak .ph-door{transform:none}
+#demo-phone.ph-on.ph-leak .ph-gas rect{animation:ph-rise 2.6s var(--d) ease-in-out infinite alternate}
+#demo-phone.ph-on .ph-drop{animation:ph-drip 1.8s cubic-bezier(.6,0,.9,.5) infinite}
+#demo-phone.ph-on .ph-beep{animation:ph-beep 2.4s steps(1) infinite}
+#demo-phone.ph-on .ph-beam{animation:ph-flick 3.4s steps(1) infinite}
+#demo-phone.ph-on .walk .ph-bob{animation:ph-step .26s ease-in-out infinite alternate}
+@keyframes ph-rise{to{transform:translate(8px,-26px)}}
+@keyframes ph-drip{0%{transform:translateY(-6px);opacity:0}25%{transform:none;opacity:1}60%,100%{transform:translateY(12px);opacity:0}}
+@keyframes ph-beep{0%{opacity:1}22%,100%{opacity:0}}
+@keyframes ph-flick{0%{opacity:1}52%{opacity:.2}60%{opacity:1}78%{opacity:.35}88%,100%{opacity:1}}
+@keyframes ph-step{to{transform:translateY(-5px)}}
+
+/* the switchboard */
+#demo-phone .ph-machine{position:relative;grid-area:1/2;align-self:end;background:#2450a8;border-right:16px solid #1b3d85;border-top:10px solid #4e7ed0;padding:18px;display:grid;gap:26px 0;grid-template-columns:minmax(0,1fr) clamp(84px,9vw,130px) minmax(0,1.2fr);grid-template-areas:"tape tape tape" "check gate model" "out out out" "ver ver ver"}
+#demo-phone .ph-tape,#demo-phone .ph-check,#demo-phone .ph-model,#demo-phone .ph-horn,#demo-phone .ph-print,#demo-phone .ph-verdict,#demo-phone .ph-gate{position:relative;z-index:3;color:#21142e}
+#demo-phone .ph-tape{grid-area:tape;background:#fff3da;border-bottom:8px solid #e2b765;padding:14px 18px 10px;min-height:138px;align-content:start}
+#demo-phone .ph-words{font-size:clamp(20px,1.75vw,27px);line-height:1.42;font-weight:600;overflow-wrap:anywhere}
+#demo-phone .ph-en{font-size:16px;margin-top:4px;min-height:1.55em}
+#demo-phone .ph-w{display:inline-block;opacity:0;transform:translateY(8px);transition:opacity .18s,transform .18s}
+#demo-phone .ph-w.in{opacity:1;transform:none}
+#demo-phone .ph-w b{font-weight:inherit;padding:0 3px;margin:0 -3px;box-shadow:inset 0 0 #e2b765;transition:box-shadow .2s}
+#demo-phone .ph-w.now b{background:#f6c22d}
+#demo-phone .ph-w.ok b{box-shadow:inset 0 -4px #e2b765}
+#demo-phone .ph-w.hit b{background:#c93a22;color:#fff;font-weight:800;box-shadow:none}
+#demo-phone .ph-w.said b{box-shadow:inset 0 0 0 3px #c93a22;font-weight:800}
+#demo-phone .ph-w.deny b{background:#2450a8;color:#fff;font-weight:800;box-shadow:none}
+
+#demo-phone .ph-check{grid-area:check;background:#f6c22d;border-bottom:8px solid #e2a21b;padding:14px}
+#demo-phone .ph-check ul{display:grid;gap:9px;margin-top:12px}
+#demo-phone .ph-check li{display:flex;gap:10px;align-items:center;font-size:16px;line-height:1.2}
+#demo-phone .ph-check i{flex:none;width:38px;height:38px;border:4px solid #21142e;background:#fff3da;transition:background-color .2s}
+#demo-phone .ph-check b{display:block;font-weight:800}
+#demo-phone .ph-check em{font-style:normal;font-size:15px}
+#demo-phone.ph-on .ph-check .look i{animation:ph-look .5s steps(1) infinite alternate}
+#demo-phone.ph-on .ph-check .look:nth-child(2) i{animation-delay:.16s}
+#demo-phone.ph-on .ph-check .look:nth-child(3) i{animation-delay:.32s}
+#demo-phone .ph-check .hit i{background:#c93a22;box-shadow:inset 0 0 0 5px #fff}
+#demo-phone .ph-check .hit em{font-weight:800}
+#demo-phone .ph-check .no i{background:linear-gradient(135deg,#fff3da 50%,#2450a8 50%)}
+#demo-phone .ph-check .clear i{background:linear-gradient(#21142e,#21142e) center/50% 5px no-repeat #fff3da}
+@keyframes ph-look{0%{background:#ef7f4d}50%{background:#fff3da}}
+
+#demo-phone .ph-gate{grid-area:gate;justify-self:center;width:62px;overflow:hidden;border:solid #21142e;border-width:22px 8px 0;pointer-events:none}
+#demo-phone .ph-gate span{position:absolute;left:50%;top:-22px;translate:-50%;color:#fff3da;font-size:14px;line-height:21px;font-weight:600}
+#demo-phone .ph-slab{position:absolute;inset:0;transform:translateY(-82%);transition:transform .34s cubic-bezier(.5,0,.9,.6);background:conic-gradient(#d63f26 25%,#fff 0 50%,#d63f26 0 75%,#fff 0) 0 100%/46px 46px;border-bottom:8px solid #21142e}
+#demo-phone.ph-shut .ph-slab{transform:none}
+
+#demo-phone .ph-model{grid-area:model;background:#f4a48f;border-bottom:8px solid #d98470;padding:14px;transition:background-color .3s}
+#demo-phone.ph-a:not(.ph-then) .ph-model{background:#a98aa6;border-color:#85699a}
+#demo-phone .ph-mind{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:10px 0 12px}
+#demo-phone .ph-mind i{aspect-ratio:1;background:#d98470}
+#demo-phone .ph-mind i:nth-child(3n+1),#demo-phone .ph-mind i:nth-child(7n){background:#fff3da}
+#demo-phone.ph-a:not(.ph-then) .ph-mind i{background:#85699a}
+#demo-phone.ph-on.ph-think .ph-mind i{animation:ph-mind .8s steps(1) infinite}
+#demo-phone.ph-on.ph-think .ph-mind i:nth-child(2n){animation-delay:-.3s}
+#demo-phone.ph-on.ph-think .ph-mind i:nth-child(3n){animation-delay:-.55s}
+#demo-phone.ph-on.ph-think .ph-mind i:nth-child(5n){animation-delay:-.7s}
+@keyframes ph-mind{0%{background:#fff3da}35%{background:#c93a22}65%{background:#d98470}}
+#demo-phone .ph-model ul{display:grid;gap:6px}
+#demo-phone .ph-model li{display:flex;gap:9px;align-items:center;font-size:16px;line-height:1.2;min-height:44px;padding:2px 6px 2px 2px}
+#demo-phone .ph-model li svg{flex:none;width:34px;height:34px}
+#demo-phone .ph-model li b{font-weight:600;margin-right:.45em}
+#demo-phone .ph-model li i{font-style:normal;font-weight:800;display:inline-block}
+#demo-phone .ph-model li i:empty{display:none}
+#demo-phone .ph-model .busy{background:#21142e;color:#fff3da}
+#demo-phone .ph-model .done{background:#fff3da}
+
+#demo-phone .ph-horn{grid-area:out;margin-right:calc(43% + 18px);background:#ef7f4d;border-bottom:8px solid #cf6636;padding:14px;display:flex;gap:14px;align-items:center;min-height:178px}
+#demo-phone .ph-horn svg{flex:none;width:clamp(64px,7vw,104px)}
+#demo-phone .ph-horn p{margin-top:6px;font-size:17px;line-height:1.35}
+#demo-phone.ph-a .ph-horn p{font-weight:800}
+#demo-phone .ph-blare{opacity:0}
+#demo-phone.ph-a .ph-blare{opacity:1}
+#demo-phone.ph-on.ph-loud .ph-horn svg{animation:ph-shout .18s ease-in-out infinite alternate}
+@keyframes ph-shout{to{transform:scale(1.06)}}
+#demo-phone .ph-print{grid-area:out;margin-left:57%;overflow:hidden;color:#fff;padding:0 12px}
+#demo-phone .ph-slot{position:absolute;inset:0 0 auto;height:16px;background:#21142e;z-index:2}
+#demo-phone .ph-idle{padding:34px 6px 0;font-size:16px}
+#demo-phone.ph-printed .ph-idle{visibility:hidden}
+#demo-phone .ph-paper{position:absolute;inset:10px 12px 0;background:#fff3da;color:#21142e;padding:18px 14px 10px;transform:translateY(-104%);visibility:hidden;border-bottom:8px dashed #2450a8}
+#demo-phone.ph-printed .ph-paper{transform:none;visibility:visible;transition:transform .9s steps(9)}
+#demo-phone .ph-paper dl{display:grid;gap:2px;grid-template-columns:minmax(0,1fr);margin-top:6px}
+#demo-phone .ph-paper dl div{display:flex;gap:8px;font-size:16px;line-height:1.3;border-top:2px solid #e2b765;padding-top:3px}
+#demo-phone .ph-paper dt{font-weight:400;flex:none;width:3.8em}
+#demo-phone .ph-paper dd{font-weight:800}
+#demo-phone .ph-verdict{grid-area:ver;margin:-6px -18px -18px;padding:12px 18px;background:#21142e;color:#fff3da;font-size:18px;line-height:1.35;font-weight:600;min-height:73px;display:flex;align-items:center}
+#demo-phone.ph-a .ph-verdict{background:#fff;color:#a92a1b;font-weight:800}
+
+/* your own call */
+#demo-phone .ph-say{grid-area:2/2;position:relative;z-index:3;display:flex;gap:18px;align-items:center;align-self:center;font-size:16px}
+#demo-phone .ph-say>div{flex:1}
+#demo-phone .ph-set{flex:none;width:clamp(60px,6vw,88px)}
+#demo-phone .ph-say label{display:block;font-weight:600;line-height:1.3}
+#demo-phone .ph-row{display:flex;margin:7px 0 5px}
+#demo-phone input{flex:1;width:0;height:46px;border:0;border-radius:0;background:#fff;color:#21142e;font:inherit;font-size:17px;padding:0 12px}
+#demo-phone input::placeholder{color:#6a5c78;opacity:1}
+#demo-phone input:focus-visible{outline:4px solid #f6c22d;outline-offset:0}
+#demo-phone .ph-row button{height:46px;background:#f6c22d;color:#21142e;border:0;font-weight:800;padding:0 24px}
+#demo-phone .ph-row button:focus-visible{outline-color:#fff}
+
+@media(max-width:1080px){
+  #demo-phone{--bw:min(calc(90vw - 14px),520px);display:flex;flex-direction:column;padding:26px 18px 28px}
+  #demo-phone .ph-sky{inset:0 0 auto;height:calc(26px + var(--bw)*.929)}
+  #demo-phone .ph-hills{height:170px}
+  #demo-phone .ph-moon{left:auto;right:7vw;width:56px;height:56px;top:20px}
+  #demo-phone .ph-house{align-self:flex-start;margin-left:-8px}
+  #demo-phone .ph-machine{align-self:stretch;margin-top:22px}
+  #demo-phone .ph-say{align-self:stretch;margin-top:22px}
+}
+@media(max-width:640px){
+  #demo-phone .ph-room span{font-size:14px;padding:1px 5px 2px;top:-12px}
+  #demo-phone .ph-machine{padding:12px;border-right-width:8px;gap:18px 0;grid-template-columns:minmax(0,1fr) 42px minmax(0,1.1fr);grid-template-areas:"tape tape tape" "ver ver ver" "check gate model" "out out out"}
+  #demo-phone .ph-tape{padding:10px 12px;min-height:158px}
+  #demo-phone .ph-words{font-size:20px}
+  #demo-phone .ph-verdict{margin:0 -12px;padding:10px 12px;font-size:16px;min-height:86px}
+  #demo-phone .ph-check,#demo-phone .ph-model{padding:10px 8px}
+  #demo-phone .ph-check i{width:26px;height:26px;border-width:3px}
+  #demo-phone .ph-check ul{gap:16px}#demo-phone .ph-check li,#demo-phone .ph-model li{gap:7px;font-size:15px}
+  #demo-phone h3{font-size:17px}
+  #demo-phone .ph-gate{width:36px;border-width:10px 5px 0}#demo-phone .ph-gate span{display:none}
+  #demo-phone .ph-slab{background-size:26px 26px}
+  #demo-phone .ph-mind{grid-template-columns:repeat(8,1fr)}
+  #demo-phone .ph-model li{min-height:78px}#demo-phone .ph-model li svg{width:26px;height:26px}#demo-phone .ph-model li b{display:block}
+  #demo-phone .ph-horn,#demo-phone .ph-print{margin:0;min-height:170px}
+  #demo-phone .ph-print{visibility:hidden}
+  #demo-phone.ph-b .ph-print{visibility:visible}#demo-phone.ph-b .ph-horn{visibility:hidden}
+  #demo-phone .ph-say{gap:12px}#demo-phone .ph-row button{padding:0 16px}
+}

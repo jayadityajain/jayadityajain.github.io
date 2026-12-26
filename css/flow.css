@@ -1,0 +1,56 @@
+/* Site-wide layer: patch dissolves between bands, poster type, the river bar. */
+:root{--fl-p:24px;--fl-d:calc(var(--fl-p)*4)}
+@media(min-width:700px){:root{--fl-p:36px}}
+
+/* dissolves: --fl-d is the strip at the top of a band where the previous colour breaks up */
+main>section,#contact{position:relative}
+main>section{padding-top:calc(var(--fl-d) + clamp(28px,4vw,56px));padding-bottom:clamp(48px,6vw,88px);scroll-margin-top:calc(var(--fl-d)*-.7)}
+#contact{padding-top:calc(var(--fl-d) - 40px);scroll-margin-top:calc(var(--fl-d)*-.4)}
+canvas.fl-edge{position:absolute;left:0;top:-1px;width:100%;height:var(--fl-d);min-height:0;pointer-events:none}
+
+/* headings */
+main>section h2,#contact h2{position:relative;line-height:.98;letter-spacing:-.03em}
+main>section>h2,.top h2{font-size:clamp(40px,7vw,116px)}
+main>section .text h2,#contact h2{font-size:clamp(40px,5.6vw,92px)}
+canvas.fl-mask{position:absolute;min-height:0;max-width:none;pointer-events:none}
+
+/* project text: heading across the band, lead and columns on the same three-column grid */
+.top,.cols{width:100%;max-width:1680px}
+.top{gap:clamp(20px,2.6vw,40px) clamp(28px,4vw,64px)}
+.top h2{max-width:12.5em}
+.lead{font-size:clamp(20px,1.95vw,30px);line-height:1.38;max-width:33em;text-wrap:pretty}
+.cols{gap:36px clamp(28px,4vw,64px)}
+.cols>div{border-top:6px solid;padding-top:14px}
+.cols h3{font-size:clamp(23px,1.9vw,29px);line-height:1.12;letter-spacing:-.015em;margin-bottom:10px}
+.cols p{font-size:clamp(17px,1.2vw,19px);max-width:34em;text-wrap:pretty}
+@media(min-width:981px){
+  .top{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  .top h2{grid-column:1/-1}
+  .top .lead{grid-column:2/-1}
+}
+
+/* river bar: last thing in the body, sticks to the bottom edge */
+.fl-river{display:none}
+@media(min-width:1000px){
+  html.fl-on{scroll-padding-bottom:64px}
+  .fl-river{display:block;position:sticky;bottom:0;z-index:4;height:52px;overflow:hidden;background:#21142e;color:#fff3da;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s}
+  .fl-river.fl-off{transform:translateY(100%);visibility:hidden}
+  .fl-water,.fl-wake{position:absolute;left:0;right:0;bottom:0;height:20px;background:#2450a8}
+  .fl-wake{background:#4e7ed0;transform:scaleX(0);transform-origin:0 0}
+  .fl-river ol{position:absolute;inset:0 var(--gut);list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+  .fl-river li{position:relative}
+  .fl-river a{display:block;height:52px;padding:6px 6px 0 0;font-size:15px;line-height:22px;font-weight:600;text-decoration:none;white-space:nowrap}
+  .fl-river a::after{content:"";position:absolute;left:0;bottom:12px;width:12px;height:12px;background:#fff3da}
+  .fl-river a:hover,.fl-river a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+  .fl-river a[aria-current]{color:#f6c22d;font-weight:800}
+  .fl-river a[aria-current]::after{background:#f6c22d}
+  .fl-river a:focus-visible{outline-offset:-4px}
+  .fl-boat{position:absolute;left:0;bottom:3px;width:38px;height:22px;pointer-events:none}
+  .fl-boat,.fl-wake{transition:transform .22s ease-out}
+}
+@media print{.fl-river{display:none}}
+/* second safety net: the heading cover hides itself even if its script is held up */
+canvas.fl-mask{animation:fl-gone 0s 2.4s forwards}
+@keyframes fl-gone{to{visibility:hidden}}
+@media(max-width:1200px){.fl-river a{font-size:14px}}
+@media(max-width:700px){#hero nav a,#contact a.mail{padding-block:8px}#contact a.mail{display:inline-block}}

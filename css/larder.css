@@ -1,0 +1,123 @@
+#demo-larder{background:#f4a48f;color:#21142e;--pad:max(2.5vw,18px);--on:#21142e;--off:#f6c22d;display:flex;flex-direction:column}
+#demo-larder ul,#demo-larder ol{list-style:none}
+#demo-larder svg{display:block}
+#demo-larder h3{font-size:clamp(21px,1.75vw,26px);line-height:1.1}
+#demo-larder button[aria-disabled=true]{opacity:.4;cursor:default;text-decoration:none}
+#demo-larder .larder-scene{flex:1;display:grid;grid-template-columns:minmax(0,1.2fr) 34px minmax(0,1.32fr) 34px 268px;gap:20px;padding:34px var(--pad) 0;align-items:stretch;background:repeating-conic-gradient(#ef927b 0 25%,#f4a48f 0 50%) 0 100%/56px 56px repeat-x}
+#demo-larder .larder-week,#demo-larder .larder-kitchen,#demo-larder .larder-buy{display:flex;flex-direction:column;gap:16px}
+
+/* the week */
+#demo-larder .larder-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#21142e;padding:4px;border-top:16px solid #c93a22;flex:1}
+#demo-larder .larder-board p{background:#f6c22d;padding:10px;font-size:15px;line-height:1.3;align-self:stretch;display:flex;align-items:center}
+#demo-larder .larder-day{border:0;background:#fff3da;color:#21142e;padding:8px 4px;min-height:128px;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:4px;text-align:center}
+#demo-larder .larder-day:hover{background:#fbe7b4}
+#demo-larder .larder-day:focus-visible{outline-color:#2450a8;outline-offset:-5px}
+#demo-larder .larder-day b{font-weight:800}
+#demo-larder .larder-plate{width:100%;display:grid;place-items:center;align-self:center;min-height:54px}
+#demo-larder .larder-plate:empty::before{content:"";width:38px;height:38px;border:3px dashed #a98a6a}
+#demo-larder .larder-plate svg{width:min(88px,92%);height:auto}
+#demo-larder .larder-name{font-size:14px;font-weight:400}
+#demo-larder .larder-dishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#demo-larder .larder-dishes button{border:0;border-bottom:12px solid #21142e;background:#fbe7b4;color:#21142e;padding:12px 8px 10px;display:grid;justify-items:center;align-content:start;gap:4px;text-align:center}
+#demo-larder .larder-dishes button[aria-pressed=true]{background:#21142e;color:#fff3da;border-color:#f6c22d}
+#demo-larder .larder-dishes svg{width:min(96px,100%);height:auto;background:#fff3da;padding:6px;box-sizing:content-box;margin:-2px 0 4px;max-width:calc(100% - 12px)}
+#demo-larder .larder-dishes b{font-weight:800}
+#demo-larder .larder-dishes span{font-size:14px;font-weight:400;line-height:1.25}
+
+/* minus and equals, painted on the wall */
+#demo-larder .larder-op{align-self:center;display:grid;gap:9px}
+#demo-larder .larder-op i{height:11px;background:#21142e}
+
+/* fridge, door, pantry */
+#demo-larder .larder-furniture{flex:1;display:grid;grid-template-columns:minmax(0,1.02fr) 40px minmax(0,1fr)}
+#demo-larder .larder-fridge{background:#dfe9f7;border:12px solid #4e7ed0;border-bottom-width:0;border-left-color:#7ea3e2;display:flex;flex-direction:column}
+#demo-larder .larder-slot{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+#demo-larder .larder-units{display:flex;align-items:flex-end;padding:12px 26px 0 8px;min-height:78px}
+#demo-larder .larder-unit{flex:0 1 48px;position:relative}
+#demo-larder [data-food=eggs] .larder-unit{flex-basis:35px}
+#demo-larder .larder-unit svg,#demo-larder .larder-none svg{flex:none}
+#demo-larder .larder-none{opacity:.3}
+#demo-larder .larder-pantry .larder-none{opacity:.5}
+#demo-larder .larder-used::after{content:"";position:absolute;left:4px;bottom:4px;width:16px;height:16px;background:#f6c22d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l4 4 6-8' fill='none' stroke='%2321142e' stroke-width='3'/%3E%3C/svg%3E")}
+#demo-larder .larder-edge{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;background:#fff;color:#21142e;border-top:5px solid #2450a8;align-items:center}
+#demo-larder .larder-edge p{text-align:center;line-height:1.15;padding:4px 2px}
+#demo-larder .larder-edge b{display:block;font-size:16px}
+#demo-larder .larder-edge span{font-size:14px;display:block}
+#demo-larder .larder-edge button{border:0;padding:0;height:100%;min-height:46px;background:#21142e;display:grid;place-items:center}
+#demo-larder .larder-edge button[aria-disabled=true]{opacity:1;background:#857b8c}
+#demo-larder .larder-edge button:hover:not([aria-disabled=true]){background:#c93a22}
+#demo-larder .larder-edge button i{width:18px;height:4px;background:#fff;position:relative}
+#demo-larder .larder-edge .larder-plus::after{content:"";position:absolute;left:7px;top:-7px;width:4px;height:18px;background:#fff}
+#demo-larder .larder-drawer{height:34px;background:#b9cdec;border-top:5px solid #2450a8;display:grid;place-items:center}
+#demo-larder .larder-drawer::before{content:"";width:64px;height:6px;background:#2450a8}
+#demo-larder .larder-door{background:#2450a8;clip-path:polygon(0 0,100% 5%,100% 100%,0 100%);display:grid;align-content:space-evenly;padding-right:9px}
+#demo-larder .larder-door i{height:44px;background:#4e7ed0;border-top:6px solid #dfe9f7}
+#demo-larder .larder-pantry{align-self:end;height:calc(100% - 64px);margin-left:14px;background:#7e2015;border:10px solid #c93a22;border-top-width:18px;border-bottom-width:14px;display:flex;flex-direction:column}
+#demo-larder .larder-pantry .larder-edge{border-color:#ef7f4d}
+
+/* till and list */
+#demo-larder .larder-feed{flex:1;overflow:hidden;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:-16px;padding:0 6px}
+#demo-larder .larder-paper{position:relative;background:#fff;color:#21142e;margin:12px 14px 0;padding:12px 14px 24px;flex:none}
+#demo-larder .larder-paper::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:conic-gradient(from 135deg at 50% 0,#fff 90deg,transparent 0) 0 0/14px 10px}
+#demo-larder .larder-checked{outline:6px solid #2450a8}
+#demo-larder .larder-paper li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;border-top:2px dashed #21142e;padding:5px 0;line-height:1.25}
+#demo-larder .larder-paper li b{font-weight:800}
+#demo-larder .larder-paper li span{font-size:14px;width:100%}
+#demo-larder .larder-paper h4{margin-bottom:6px}
+#demo-larder .larder-till{height:118px;background:#2450a8;border-top:14px solid #21142e;border-right:18px solid #173a80;display:grid;place-items:center;position:relative}
+#demo-larder .larder-keys{display:grid;grid-template-columns:repeat(6,22px);gap:8px}
+#demo-larder .larder-keys i{height:22px;background:#fff3da;border-bottom:5px solid #e2b765}
+#demo-larder .larder-keys i:nth-child(6){background:#f6c22d}#demo-larder .larder-keys i:last-child{background:#ef7f4d}
+
+/* counter with the result line */
+#demo-larder .larder-counter{background:#fbe7b4;border-bottom:12px solid #e2b765;padding:14px var(--pad);display:flex;gap:12px 32px;align-items:center;justify-content:space-between;position:relative}
+#demo-larder .larder-status{font-size:18px;font-weight:600;line-height:1.35;min-height:2.7em;display:flex;align-items:center}
+#demo-larder .larder-counter .tools{flex:none}
+
+/* the false claim */
+#demo-larder .larder-chat{background:#2b1b4d;color:#fff3da;padding:28px var(--pad) 22px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 48px}
+#demo-larder .larder-ask{display:grid;gap:14px;justify-items:start;align-content:start}
+#demo-larder .larder-say{background:#f4a48f;color:#21142e;padding:12px 16px;position:relative;font-weight:600}
+#demo-larder .larder-say::after{content:"";position:absolute;left:0;top:100%;border:7px solid transparent;border-top-color:#f4a48f;border-left-color:#f4a48f}
+#demo-larder .larder-ask button{background:#f6c22d;color:#21142e;border-color:#f6c22d;margin-top:4px}
+#demo-larder .larder-intro,#demo-larder .larder-steps{grid-column:2;grid-row:1;align-self:center}
+#demo-larder .larder-intro{font-size:clamp(20px,1.9vw,27px);line-height:1.35;max-width:28em;transition:opacity .2s}
+#demo-larder .larder-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-self:stretch}
+#demo-larder .larder-steps li{padding:16px 18px;position:relative;opacity:0;visibility:hidden;transform:translateX(-28px);transition:transform .35s cubic-bezier(.3,.7,.2,1),opacity .2s;background:#2450a8;color:#fff}
+#demo-larder .larder-steps li:nth-child(2){background:#f6c22d;color:#21142e}
+#demo-larder .larder-steps li:nth-child(3){background:#fff;color:#21142e}
+#demo-larder .larder-steps li+li::before{content:"";position:absolute;right:100%;top:22px;border:13px solid transparent;border-right:0;border-left-color:#fff3da;margin-right:5px}
+#demo-larder .larder-steps b{display:block;font-size:19px;font-weight:800;margin-bottom:4px}
+#demo-larder .larder-steps .larder-on{opacity:1;visibility:visible;transform:none}
+#demo-larder .larder-chat:not([data-step="0"]) .larder-intro{opacity:0;visibility:hidden}
+#demo-larder .larder-chat small{grid-column:1/-1}
+
+#demo-larder .larder-dishes button:focus-visible{outline-color:#2450a8}
+#demo-larder .larder-edge button:focus-visible{outline-color:#f6c22d;outline-offset:-6px}
+#demo-larder .larder-ask button:focus-visible{outline-color:#fff}
+
+#demo-larder .larder-fly{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#demo-larder .larder-thing{position:absolute;left:0;top:0;will-change:transform}
+#demo-larder .larder-slip{background:#fff;color:#21142e;border:3px solid #21142e;padding:7px 11px;font-weight:800;font-size:16px;white-space:nowrap}
+
+@media(max-width:1100px){
+  #demo-larder .larder-scene{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:28px}
+  #demo-larder .larder-op{width:48px;justify-self:center}
+  #demo-larder .larder-feed{min-height:0}
+  #demo-larder .larder-buy{width:min(100%,380px);justify-self:center}
+  #demo-larder .larder-chat{grid-template-columns:minmax(0,1fr)}
+  #demo-larder .larder-intro,#demo-larder .larder-steps{grid-column:1;grid-row:2;align-self:start}
+}
+@media(max-width:640px){
+  #demo-larder .larder-furniture{grid-template-columns:minmax(0,1fr) 20px}
+  #demo-larder .larder-pantry{grid-column:1/-1;height:auto;margin:14px 0 0}
+  #demo-larder .larder-counter{flex-direction:column;align-items:flex-start}
+  #demo-larder .larder-status{min-height:5.4em}
+  #demo-larder .larder-steps{grid-template-columns:minmax(0,1fr);gap:22px}
+  #demo-larder [data-step="0"] .larder-steps{display:none}
+  #demo-larder .larder-steps li+li::before{right:auto;left:18px;top:-18px;border:12px solid transparent;border-bottom:0;border-top-color:#fff3da;margin:0}
+  #demo-larder .larder-day{min-height:116px;padding-inline:2px}
+  #demo-larder .larder-board p{font-size:14px;padding:6px}
+  #demo-larder .larder-dishes button{padding-inline:4px}
+}
+@media(min-width:701px) and (max-width:1400px){#demo-larder .larder-steps b,#demo-larder [class*=larder-] b{letter-spacing:-.02em}#demo-larder .larder-fridge b{font-size:14px}}

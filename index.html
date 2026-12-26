@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jay Aditya Jain</title>
+<meta name="description" content="Computer science master's student in Regensburg. AI projects: a phone assistant, a medical question-answering system, a kitchen planner and medical image models, each with a demo you can try.">
+<meta property="og:title" content="Jay Aditya Jain">
+<meta property="og:description" content="AI projects from Regensburg, with small demos you can try.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jayadityajain.github.io/">
+<meta property="og:image" content="https://jayadityajain.github.io/assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jay Aditya Jain, above a drawing of Regensburg partly covered by noise">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jayadityajain.github.io/">
+<meta name="theme-color" content="#f6c22d">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=atkinson-hyperlegible-next:400,600,800&display=swap">
+<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/index.css?v=2">
+<link rel="stylesheet" href="css/hero.css?v=2">
+<link rel="stylesheet" href="css/phone.css?v=2">
+<link rel="stylesheet" href="css/rag.css?v=2">
+<link rel="stylesheet" href="css/larder.css?v=2">
+<link rel="stylesheet" href="css/imaging.css?v=2">
+<link rel="stylesheet" href="css/risk.css?v=2">
+<link rel="stylesheet" href="css/scores.css?v=2">
+<link rel="stylesheet" href="css/about.css?v=2">
+<link rel="stylesheet" href="css/flow.css?v=2">
+<link rel="stylesheet" href="css/contact.css?v=2">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+
+<header id="hero" data-sky="day">
+  <nav aria-label="Main">
+    <span>Regensburg, <time id="clock">now</time></span>
+    <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="intro">
+    <h1>Jay Aditya Jain</h1>
+    <p>I’m a computer science master’s student in Regensburg. I build AI software that has to work with poor photos, urgent phone calls and half-empty fridges.</p>
+  </div>
+  <canvas id="town" role="img" aria-label="Drawing of Regensburg with the cathedral, the bridge tower and the Stone Bridge over the Danube, split into square patches"></canvas>
+  <div class="bench">
+    <p>Drag across the city to ruin it with noise. Patches that look too damaged get covered, with their noise level written on top. My <a href="#imaging">skin lesion study</a> uses a similar idea: the model pays less attention to noisy patches.</p>
+    <div class="tools">
+      <button id="town-noise">Add noise</button>
+      <button id="town-mask" aria-pressed="true">Mask bad patches</button>
+      <button id="town-clean">Clean up</button>
+      <button id="town-sky">Day or night</button>
+    </div>
+    <output id="town-read"></output>
+  </div>
+</header>
+
+<main>
+<section id="work" class="plain">
+  <h2>Work</h2>
+  <ol class="index">
+    <li><a href="#phone"><b>Phone assistant for property managers</b><span>Handles repair calls in German, with fixed rules for emergencies</span><i>Since Nov 2026</i></a></li>
+    <li><a href="#rag"><b>Medical question answering that checks its evidence</b><span>Answers from biomedical text, or says it doesn’t know</span><i>Jan to Apr 2026</i></a></li>
+    <li><a href="#larder"><b>Larder, a kitchen assistant</b><span>Plans dinners and works out the shopping list</span><i>Dec 2026</i></a></li>
+    <li><a href="#imaging"><b>Medical image models</b><span>Recognising skin lesions in poor photos, and an app for retina photos</span><i>2025</i></a></li>
+    <li><a href="#risk"><b>Risk ratings for AI agents</b><span>Entry for the SemEval-2027 research competition</span><i>Since Nov 2026</i></a></li>
+    <li><a href="#scores"><b>What shapes student scores</b><span>Statistical analysis of 486 students</span><i>Mar 2026</i></a></li>
+  </ol>
+</section>
+
+<section id="phone" class="project red">
+  <div class="top">
+    <h2>Phone assistant for property managers</h2>
+    <p class="lead">When something breaks in an apartment building, people call the property manager. This AI assistant is built to handle those calls in German. It works out what is wrong, looks up the caller, opens a repair ticket and passes urgent cases to a person.</p>
+  </div>
+  <div class="stage" id="demo-phone" role="group" aria-label="Demo: a call going through the assistant"></div>
+  <div class="cols">
+    <div><h3>Why it’s hard</h3><p>Callers often mention danger in passing, like a smell of gas at the end of a question about the heating. A language model can miss one of these, and in an emergency that is too risky.</p></div>
+    <div><h3>How it works</h3><p>Fixed rules first check what the caller says for gas, fire, smoke and sparks. If they find one, the caller gets set emergency instructions, word for word. For gas, the language model is skipped completely. In all other cases the model carries on the call and can use tools: caller lookup, document search, tickets and emergency contacts.</p></div>
+    <div><h3>Where it stands</h3><p>Ongoing master’s research project with a German start-up. A real estate student writes the domain rules; I build the software and run the evaluation. It is a prototype and not connected to a real phone line yet. There are 124 invented test calls about three invented buildings. The current version has run on 66 of them, and the other 58 are kept for the final test. Python, Pydantic, Claude Haiku, pytest.</p></div>
+  </div>
+</section>
+<section id="rag" class="project pink">
+  <div class="top">
+    <h2>Medical question answering that checks its evidence</h2>
+    <p class="lead">AI chatbots can give a confident medical answer without good evidence. This system looks for evidence in a collection of biomedical text first. If the evidence is too thin, it says so and gives no answer.</p>
+  </div>
+  <div class="stage" id="demo-rag" role="group" aria-label="Demo: a question being checked against evidence"></div>
+  <div class="cols">
+    <div><h3>Why it’s hard</h3><p>Search always returns something, even for a question the collection can’t answer. The system has to tell “related” apart from “enough to answer”.</p></div>
+    <div><h3>How it works</h3><p>It searches a vector database for related passages and judges whether they are enough. Only then does the language model LLaMA-2 write an answer. Afterwards the system checks the claims in the answer against the passages. This is called retrieval-augmented generation, or RAG.</p></div>
+    <div><h3>What we did</h3><p>Team project. We compared two ways of searching, by exact words (BM25) and by meaning (vector search), on a curated set of 200 question and answer pairs. I also built the Streamlit interface, where users ask questions and inspect the evidence. LangChain, ChromaDB, LLaMA-2.</p></div>
+  </div>
+</section>
+<section id="larder" class="project blue">
+  <div class="top">
+    <h2>Larder, a kitchen assistant</h2>
+    <p class="lead">Larder answers “what’s for dinner?” You tell it what’s at home, by typing or speaking. It suggests dishes, plans the week and writes a shopping list of only what’s missing.</p>
+  </div>
+  <div class="stage" id="demo-larder" role="group" aria-label="Demo: a kitchen, a week of dinners and the shopping list"></div>
+  <div class="cols">
+    <div><h3>Why it’s hard</h3><p>A language model can suggest good dinners, but it makes mistakes when it has to keep track of amounts. Sometimes it says it added something when it didn’t.</p></div>
+    <div><h3>How it works</h3><p>The model only picks dishes and calls tools. Ordinary code does the amounts, dates and allergy checks. The shopping list is recalculated after every change: what the week needs, minus what’s in the kitchen. If the model says it did something but no action ran, the app usually notices and asks it once to do it or correct itself.</p></div>
+    <div><h3>Where it stands</h3><p>Solo project. It runs on my own computer and has 204 automated tests. One message costs about $0.002. Next.js, FastAPI, SQLite, browser speech, Claude Haiku.</p></div>
+  </div>
+</section>
+<section id="imaging" class="project dusk">
+  <div class="top">
+    <h2>Medical image models</h2>
+    <p class="lead">Two projects on reading medical photos with neural networks. One studies what happens to a skin lesion classifier when the photos are poor. The other is an app that sorts retina photos into diabetic retinopathy, glaucoma or healthy.</p>
+  </div>
+  <div class="stage" id="demo-imaging" role="group" aria-label="Demo: an image cut into patches and damaged in different ways"></div>
+  <div class="cols">
+    <div><h3>Skin lesions under noise</h3><p>I trained a vision transformer to recognise seven kinds of skin lesion, then damaged the test photos in five ways. Blur lowered accuracy by about one percentage point, random pixel noise by about fifteen. My team’s idea was to score how noisy each small square of the image is, so that the model pays less attention to the noisy ones. It does not work well enough yet: on clean photos our version is right 76.9% of the time and the plain model 86.5%, so it needs retraining.</p></div>
+    <div><h3>Retina photo app</h3><p>A bachelor’s project by a team of four. We used 23,420 retina photos, most to train a convolutional network and the rest to check it, and put the network in an app: upload several photos, see the predicted class and confidence for each, and download a PDF report. It is a student project, not a medical device.</p></div>
+    <div><h3>My part</h3><p>I led the team on the skin lesion study and presented it at ICACIT 2025. PyTorch, timm and scikit-learn for the skin lesion study; TensorFlow, Keras and Streamlit for the retina app.</p></div>
+  </div>
+</section>
+<section id="risk" class="project plain">
+  <div class="top">
+    <h2>Risk ratings for AI agents</h2>
+    <p class="lead">AI agents can now send emails, delete files and spend money. This system reads what an agent has done so far and rates how risky its next step would be, from 1 (harmless) to 5 (severe), so that a person can step in first.</p>
+  </div>
+  <div class="stage" id="demo-risk" role="group" aria-label="Demo: rate the next step of an AI agent"></div>
+  <div class="cols">
+    <div><h3>Why it’s hard</h3><p>The same action can be fine or serious depending on what came before. Deleting a file is routine, unless it’s the only copy.</p></div>
+    <div><h3>How it works</h3><p>The rating comes from a language model. I compare versions of the system with statistical tests before I choose one. The details stay private until the competition is over.</p></div>
+    <div><h3>Where it stands</h3><p>Entry for SemEval-2027, an international research competition. The system is finished and I no longer change it. The official evaluation runs from 10 to 31 January 2027. Python and language models.</p></div>
+  </div>
+</section>
+<section id="scores" class="project red2">
+  <div class="top">
+    <h2>What shapes student scores</h2>
+    <p class="lead">A statistical analysis of maths and language scores from 486 students. It checks whether scores differ by gender or by parents’ education, and whether the differences could be chance.</p>
+  </div>
+  <div class="stage" id="demo-scores" role="group" aria-label="Chart: score distributions of 486 students"></div>
+  <div class="cols">
+    <div><h3>What it shows</h3><p>Female students score higher in language and male students in maths. On average, scores rise with the parents’ education. In maths, the clear gap is between high school and the other groups.</p></div>
+    <div><h3>How it works</h3><p>Every statistical test needs certain conditions, so I checked those first. I used t-tests and ANOVA where they were met, and rank-based tests elsewhere.</p></div>
+    <div><h3>Where it stands</h3><p>Finished in March 2026, solo. pandas, SciPy, statsmodels, seaborn. My notebook cut off the decimals of some scores; the averages here keep them, and the conclusions stay the same.</p></div>
+  </div>
+</section>
+<section id="about" class="sun">
+  <div class="text">
+    <h2>About me</h2>
+    <p>I came to Regensburg in October 2026 for my master’s in computer science, with a focus on data science and AI. Before that I studied in Bhopal, India, and spent a year as an AI intern.</p>
+    <p>I’m looking for a working-student job in data or AI, 20 hours a week. I speak English (C1) and German (B1). I also play chess, rated about 1700 on Chess.com.</p>
+    <p>I use Claude Code a lot, and it wrote much of the code in my recent projects. I decide what to build, set the rules, check the results and remove what doesn’t work.</p>
+  </div>
+  <div id="demo-about" aria-hidden="true"></div>
+  <table>
+    <caption>So far</caption>
+    <tbody>
+      <tr><th scope="row">Oct 2026 to now</th><td><b>M.Sc. Computer Science</b>University of Regensburg</td></tr>
+      <tr><th scope="row">Mar 2025 to Feb 2026</th><td><b>AI intern, Codinza Tech &amp; Digital Solutions</b>Camera system that notices drowsy or distracted drivers. I helped prepare the driving footage and made the models fast enough for a Jetson Nano and a Raspberry Pi, at about 30&nbsp;ms per frame.</td></tr>
+      <tr><th scope="row">2022 to 2026</th><td><b>B.Tech. Computer Science and Engineering</b>Technocrats Institute of Technology, Bhopal</td></tr>
+      <tr><th scope="row">Also</th><td>Top 20 at the SAP Hackfest</td></tr>
+    </tbody>
+  </table>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="intro">
+    <h2>Say hello</h2>
+    <p><a class="mail" href="mailto:jayadityajain8@gmail.com">jayadityajain8@gmail.com</a></p>
+    <p><a href="https://www.linkedin.com/in/jay-aditya-jain/">LinkedIn</a><a href="https://github.com/jayadityajain">GitHub</a><a href="#hero">Back to the top</a></p>
+    <small>Set in Atkinson Hyperlegible, a typeface made for people with low vision.</small>
+  </div>
+  <canvas id="town2" aria-hidden="true"></canvas>
+</footer>
+
+<script src="js/scene.js?v=2"></script>
+<script src="js/base.js?v=2"></script>
+<script src="js/index.js?v=2"></script>
+<script src="js/hero.js?v=2"></script>
+<script src="js/phone.js?v=2"></script>
+<script src="js/rag.js?v=2"></script>
+<script src="js/larder.js?v=2"></script>
+<script src="js/imaging.js?v=2"></script>
+<script src="js/risk.js?v=2"></script>
+<script src="js/scores.js?v=2"></script>
+<script src="js/about.js?v=2"></script>
+<script src="js/flow.js?v=2"></script>
+<script src="js/contact.js?v=2"></script>
+</body>
+</html>

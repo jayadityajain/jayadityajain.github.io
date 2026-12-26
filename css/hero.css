@@ -1,0 +1,8 @@
+/* the canvas must not size its own row, or the hero would keep growing when the window is resized */
+#hero #town{contain:size;-webkit-user-select:none;user-select:none}
+#hero{position:relative}
+#hero .bench{transition:background-color .7s linear}
+#hero .hero-old{position:absolute;inset:0 0 auto;overflow:hidden;pointer-events:none}
+#hero button{transition:transform .12s}
+@media(max-width:980px){#hero .bench output{min-width:0}}
+@media(min-width:981px) and (max-width:1280px){#hero .bench{grid-template-columns:auto minmax(0,1fr)}#hero .bench p{grid-column:1/-1;max-width:62em}}
