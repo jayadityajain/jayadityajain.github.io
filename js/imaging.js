@@ -5,8 +5,9 @@
   const root = document.getElementById('demo-imaging');
   const INK = '#21142e', SUN = '#f6c22d', RED = '#d63f26', BLUE = '#2450a8', LIGHT = '#4e7ed0', CREAM = '#fff3da', NIGHT = '#141034';
   const N = 14, SIZE = 448, CELL = SIZE / N, LIMIT = 9;      // LIMIT: noise sigma in grey levels, as in js/hero.js
-  const KINDS = [['clean', 'Clean', 86.45], ['blur', 'Blur', 85.19], ['bright', 'Brightness', 85.13], ['jpeg', 'JPEG', 83.07], ['salt', 'Salt and pepper', 71.38], ['gauss', 'Gaussian noise', 71.12]];
-  const NOTE = { clean: 'Undamaged photo', blur: 'Blurred photo', bright: 'Brighter photo', jpeg: 'JPEG at quality 30', salt: 'Salt and pepper on about 10% of pixels', gauss: 'Gaussian noise, sigma 0.2' };
+  const CLEAN = 87.1;                                       // figures as given in the CV
+  const KINDS = [['clean', 'Clean', CLEAN], ['blur', 'Blur', 87], ['jpeg', 'JPEG', 86.7], ['salt', 'Salt and pepper', 84.2], ['gauss', 'Gaussian noise', 83]];
+  const NOTE = { clean: 'Undamaged photo', blur: 'Blurred photo', jpeg: 'JPEG compression', salt: 'Salt-and-pepper noise', gauss: 'Gaussian noise' };
   const EYES = [['Diabetic retinopathy', [88, 5, 7]], ['Glaucoma', [6, 83, 11]], ['Healthy', [3, 5, 92]]];
   const NAMES = ['Diabetic retinopathy', 'Glaucoma', 'Healthy'];
 
@@ -19,10 +20,10 @@
     <div class="im-scene">
       <canvas class="im-cv" role="img" aria-label="A drawn skin lesion is cut into 196 square patches. The patches line up and enter the vision transformer one after another."></canvas>
       <div class="im-chart">
-        <p class="im-cap">Test accuracy of the plain model on about 1,500 photos from the public HAM10000 dataset</p>
+        <p class="im-cap">Accuracy of our noise-aware vision transformer on skin lesion photos, by kind of damage</p>
         <div class="im-cols" role="group" aria-label="Pick the damage to the photo">
           <span class="im-ax" style="--at:0"><i>0%</i></span><span class="im-ax" style="--at:50"><i>50%</i></span><span class="im-ax" style="--at:100"><i>100%</i></span>
-          ${KINDS.map(([k, n, v]) => `<button class="im-col" data-kind="${k}" aria-pressed="${k === 'clean'}" style="--v:${v}"><span class="im-track"><i></i><b>${v}%</b></span><span class="im-name">${n}</span></button>`).join('')}
+          ${KINDS.map(([k, n, v]) => `<button class="im-col" data-kind="${k}" aria-pressed="${k === 'clean'}" style="--v:${v}"><span class="im-track"><i></i><b>${v.toFixed(1)}%</b></span><span class="im-name">${n}</span></button>`).join('')}
           <span class="im-mark" aria-hidden="true"></span>
         </div>
       </div>
@@ -97,7 +98,6 @@
     } else {
       const im = g.getImageData(0, 0, SIZE, SIZE), d = im.data, r = rng(kind === 'salt' ? 3 : 5);
       if (kind === 'blur') boxBlur(im, 4);
-      else if (kind === 'bright') for (let i = 0; i < d.length; i++) { if (i % 4 < 3) d[i] *= 1.45; }
       else for (let y = 0; y < SIZE; y += 2) for (let x = 0; x < SIZE; x += 2) {     // one step = one pixel of a 224 x 224 photo
         const u = r(), add = [0, 0, 0].map(() => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.2832 * r()) * 51);
         for (const k of [0, 4, SIZE * 4, SIZE * 4 + 4]) for (let c = 0; c < 3; c++) { const q = (y * SIZE + x) * 4 + k + c; if (kind === 'gauss') d[q] += add[c]; else if (u < .1) d[q] = u < .05 ? 0 : 255; }
@@ -182,10 +182,10 @@
 
   function say1() {
     const [, name, v] = KINDS.find(k => k[0] === kind), n = info.sig.filter(s => s > LIMIT).length, noise = kind === 'salt' || kind === 'gauss';
-    $('.im-out', skin).textContent = kind === 'clean' ? `${NOTE.clean}: the plain model gets ${v}% right.` : `${NOTE[kind]}: ${v}% right, ${(86.45 - v).toFixed(2)} points below clean.`;
-    $('.im-why', skin).textContent = !masks ? 'My team’s idea: score the noise in every patch, so the model pays less attention to the bad ones.'
-      : noise ? `${n} of 196 patches score above ${LIMIT} and are dimmed. Here the noise covers only part of the photo, to show the idea. The accuracy is for the plain model, without dimming.`
-      : `${n ? n + ' patches are' : 'No patch is'} dimmed, because the score looks for pixel noise. Try salt and pepper or Gaussian noise. The accuracy is for the plain model, without dimming.`;
+    $('.im-out', skin).textContent = kind === 'clean' ? `${NOTE.clean}: the model gets ${v.toFixed(1)}% right.` : `${NOTE[kind]}: ${v.toFixed(1)}% right, about ${Math.round(v / CLEAN * 100)}% of the clean accuracy.`;
+    $('.im-why', skin).textContent = !masks ? 'Our Noise Score Predictor scores every patch, and adaptive soft masks suppress the noisy ones. Press the button to see the idea.'
+      : noise ? `${n} of 196 patches score above ${LIMIT} and are dimmed. This is a simple drawing of the idea: the noise covers only part of the photo, and the score is a plain noise estimate, not the trained predictor.`
+      : `${n ? n + ' patches are' : 'No patch is'} dimmed, because the score looks for pixel noise. Try salt and pepper or Gaussian noise. It is a plain noise estimate, not the trained predictor.`;
     $$('.im-col').forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === kind));
     $('.im-mask').setAttribute('aria-pressed', masks);
     $('.im-cols').style.setProperty('--now', v);

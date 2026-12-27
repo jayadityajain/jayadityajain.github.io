@@ -1,34 +1,56 @@
-/* Work: the list is the table of contents, the poster follows it. */
-#work{grid-template-columns:minmax(0,1fr) minmax(0,40%);gap:28px clamp(28px,3.5vw,64px);--index-line:#21142e}
-#work>h2{grid-column:1/-1}
-#work .index-poster{position:sticky;top:16px;align-self:start;aspect-ratio:6/7;max-height:calc(100vh - 32px);width:100%}
-#work .index-poster canvas{width:100%;height:100%;min-height:0}
+/* Work: every project has its own colour. The rows are coloured tabs; the brief beside them takes the colour of the chosen row. */
+.index-c0{--c:#c93a22;--c2:#a92a1b;--t:#fff}
+.index-c1{--c:#f4a48f;--c2:#e58a74;--t:#21142e}
+.index-c2{--c:#2450a8;--c2:#1a3a80;--t:#fff}
+.index-c3{--c:#2b1b4d;--c2:#47307a;--t:#fff3da}
+.index-c4{--c:#f6c22d;--c2:#e0a51a;--t:#21142e}
+.index-c5{--c:#ef7f4d;--c2:#e06a3c;--t:#21142e}
 
-#work .index a{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:24px 18px;min-height:128px;align-content:center;border-color:var(--index-line);outline-color:var(--index-line);transition:color 0s linear .12s}
+#work{--join:20px;grid-template-columns:minmax(0,1fr) minmax(0,42%);gap:28px var(--join)}
+#work>h2{grid-column:1/-1}
+
+#work .index{display:grid;gap:6px;align-content:start}
+#work .index a{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:22px 24px;min-height:122px;align-content:center;border:0;background:var(--c);color:var(--t)}
+#work .index a:focus-visible{outline-color:var(--t);outline-offset:-9px}
 #work .index b{grid-column:1/-1}
 #work .index a>span:not(.index-fill){grid-column:1}
-#work .index i{grid-column:2;white-space:nowrap}
-#work .index-fill{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
-#work .index-fill i{position:absolute;width:31px;height:31px;transform:scale(0);transition:transform .16s cubic-bezier(.3,.7,.3,1)}
-#work .index-on .index-fill i{transform:scale(1)}
+#work .index a>i{grid-column:2;white-space:nowrap}
 #work .index a.index-on b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.14em}
-#work .index-c0 .index-fill i{background:#c93a22}
-#work .index-c1 .index-fill i{background:#f4a48f}
-#work .index-c2 .index-fill i{background:#2450a8}
-#work .index-c3 .index-fill i{background:#2b1b4d}
-#work .index-c4 .index-fill i{background:#f6c22d}
-#work .index-c5 .index-fill i{background:#ef7f4d}
-#work .index a.index-c0.index-on,#work .index a.index-c2.index-on{color:#fff}
-#work .index a.index-c3.index-on{color:#fff3da}
-#work .index a.index-c1.index-on,#work .index a.index-c4.index-on,#work .index a.index-c5.index-on{color:#21142e}
+/* the chosen row reaches over the gap and joins the brief */
+#work .index a::after{content:"";position:absolute;left:calc(100% - 1px);top:0;bottom:0;width:calc(var(--join) + 3px);background:var(--c);transform:scaleX(0);transform-origin:0 0;transition:transform .16s cubic-bezier(.3,.7,.3,1)}
+#work .index a.index-on::after{transform:none}
+/* a wave of darker patches runs through the row when it is chosen */
+#work .index-fill{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+#work .index-fill i{position:absolute;width:31px;height:31px;background:var(--c2);transform:scale(0)}
+#work .index-on .index-fill i{animation:index-wave .42s cubic-bezier(.3,.7,.3,1) both}
+@keyframes index-wave{45%{transform:scale(1)}to{transform:scale(0)}}
 #work .index-thumb{display:none}
+
+/* the brief: all six share one grid cell, so the panel never changes size */
+#work .index-panel{position:relative;align-self:stretch;background:var(--c);color:var(--t)}
+#work .index-stack{position:sticky;top:0;display:grid;min-height:min(100%,100vh - 52px)}
+#work .index-stack .brief{grid-area:1/1;visibility:hidden;grid-template-rows:auto 1fr auto}
+#work .index-stack .brief.brief-on{visibility:visible}
+#work .index-panel canvas{position:absolute;inset:0;width:100%;height:100%;min-height:0;pointer-events:none}
+.brief{display:grid;gap:clamp(20px,2.2vw,34px);padding:clamp(24px,2.6vw,44px)}
+.brief-lead{font-size:clamp(23px,2.6vw,44px);font-weight:800;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+.brief ul{list-style:none;display:grid;align-content:start;gap:clamp(12px,1.2vw,18px)}
+.brief ul:not(.tech) li{position:relative;padding-left:26px;font-size:clamp(17px,1.4vw,22px);line-height:1.4;text-wrap:pretty}
+.brief ul:not(.tech) li::before{content:"";position:absolute;left:0;top:.38em;width:12px;height:12px;background:currentColor}
+.brief .tech{display:flex;flex-wrap:wrap;gap:8px}
+.brief .tech li{border:2px solid;padding:5px 10px;font-size:16px;font-weight:600;line-height:1.2}
 
 @media(max-width:980px){
   #work{grid-template-columns:minmax(0,1fr)}
-  #work .index-poster{display:none}
-  #work .index a{grid-template-columns:minmax(0,1fr) clamp(84px,22vw,132px);grid-template-rows:auto auto auto;column-gap:16px;padding:18px 10px}
+  #work .index-panel{display:none}
+  #work .index{gap:14px}
+  #work .index a::after{display:none}
+  #work .index a{grid-template-columns:minmax(0,1fr) clamp(84px,22vw,132px);grid-template-rows:auto auto auto;column-gap:16px;padding:18px 16px}
   #work .index b{grid-column:1}
-  #work .index i{grid-column:1;white-space:normal}
+  #work .index a>i{grid-column:1;white-space:normal}
   #work .index-thumb{display:block;grid-column:2;grid-row:1/4;align-self:center;width:100%;height:auto;min-height:0;aspect-ratio:6/7}
+  #work .index .brief{background:var(--c);color:var(--t);padding:4px 16px 22px;gap:14px}
+  #work .index .brief-lead{font-size:20px}
 }
-@media(prefers-color-scheme:dark){#work{--index-line:#fff3da}}
+@media(prefers-color-scheme:dark){.index-c3{--c:#47307a;--c2:#2b1b4d}}
+@media(prefers-reduced-motion:reduce){#work .index-on .index-fill i{animation:none}}

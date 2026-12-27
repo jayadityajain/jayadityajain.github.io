@@ -1,4 +1,4 @@
-/* Work list: a poster that flips to the hovered project, and rows that fill with patches. */
+/* Work list: a brief of the hovered project that changes in a wave of patches. Small screens show each brief under its row. */
 addEventListener('DOMContentLoaded', () => {
   const root = document.getElementById('work');
   const list = root && root.querySelector('.index');
@@ -6,9 +6,8 @@ addEventListener('DOMContentLoaded', () => {
   const rows = [...list.querySelectorAll('a')];
   const narrow = matchMedia('(max-width:980px)');
   const INK = '#21142e', Y = '#f6c22d', RED = '#d63f26', BLUE = '#2450a8', LB = '#4e7ed0', DUSK = '#2b1b4d', NIGHT = '#141034', PINK = '#f4a48f', OR = '#ef7f4d', STONE = '#fbe7b4', SHADE = '#e2b765', CREAM = '#fff3da';
-  const BAND = ['#c93a22', PINK, BLUE, DUSK, Y, OR];
 
-  /* ---- six illustrations in a 600 x 700 space ---- */
+  /* ---- six illustrations in a 600 x 700 space, for the rows on small screens ---- */
   const tools = g => {
     const R = (x, y, w, h, f) => { g.fillStyle = f; g.fillRect(x, y, w, h); };
     const P = (f, ...p) => { g.fillStyle = f; g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill(); };
@@ -101,48 +100,47 @@ addEventListener('DOMContentLoaded', () => {
     }
   ];
   const paint = (g, i, w, h) => {
-    g.fillStyle = BAND[i]; g.fillRect(0, 0, w, h);
+    g.clearRect(0, 0, w, h);
     const s = Math.min(w / 600, h / 700);
     g.save(); g.translate((w - 600 * s) / 2, (h - 700 * s) / 2); g.scale(s, s);
     ART[i](g, tools(g)); g.restore();
   };
 
-  /* ---- poster ---- */
-  const poster = document.createElement('div'); poster.className = 'index-poster'; poster.setAttribute('aria-hidden', 'true');
-  const cv = document.createElement('canvas'); poster.append(cv); root.append(poster);
-  const from = document.createElement('canvas'), to = document.createElement('canvas'), g = cv.getContext('2d');
-  let cur = 0, t = -1, W = 0, H = 0, D = 1;
-  const DUR = 340, SPREAD = 380;
-  const still = () => { g.setTransform(D, 0, 0, D, 0, 0); paint(g, cur, W, H); };
-  const prep = () => { to.width = cv.width; to.height = cv.height; const o = to.getContext('2d'); o.setTransform(D, 0, 0, D, 0, 0); paint(o, cur, W, H); };
-  const resize = () => {
-    W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return;
-    D = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * D); cv.height = Math.round(H * D); t = -1; still();
-  };
-  new ResizeObserver(resize).observe(cv);
+  /* ---- the brief ---- */
+  const briefs = rows.map(a => a.parentNode.querySelector('.brief')), homes = rows.map(a => a.parentNode);
+  const panel = document.createElement('div'), stack = document.createElement('div'), cv = document.createElement('canvas');
+  panel.className = 'index-panel'; stack.className = 'index-stack'; cv.setAttribute('aria-hidden', 'true');
+  panel.append(stack, cv); root.append(panel);
+  let cur = 0, t = -1, swapped = true, W = 0, H = 0, g = null, late = 0;
+  const IN = 130, OUT = 170, SPREAD = 150;                             // cover, uncover, and how long the wave takes to cross
+  const settle = () => { panel.className = 'index-panel index-c' + cur; briefs.forEach((b, i) => b.classList.toggle('brief-on', i === cur)); swapped = true; };
+  const place = () => briefs.forEach((b, i) => (narrow.matches ? homes[i] : stack).append(b));
+  Site.fit(cv, (c, w, h) => { g = c; W = w; H = h; if (t >= 0) { t = -1; settle(); } });
   const show = i => {
     if (i === cur) return; cur = i;
-    if (Site.calm || !W) { t = -1; if (W) still(); return; }
-    from.width = cv.width; from.height = cv.height; from.getContext('2d').drawImage(cv, 0, 0);
-    prep(); t = 0;
+    if (Site.calm || !g) return settle();
+    if (swapped) t = 0;                                                // still covering: keep going, in the new colour
+    swapped = false;
+    clearTimeout(late); late = setTimeout(() => { if (t < 0) return; t = -1; settle(); g.clearRect(0, 0, W, H); }, 1200);   // the text arrives even if no frame ever ran
   };
-  const flip = dt => {
+  const wave = dt => {
     t += dt;
-    const n = 10, s = W / n, m = Math.ceil(H / s);
-    g.setTransform(D, 0, 0, D, 0, 0); g.fillStyle = INK; g.fillRect(0, 0, W, H);
+    const n = 9, s = W / n, m = Math.ceil(H / s), half = IN + SPREAD;
+    if (t >= half && !swapped) settle();
+    g.clearRect(0, 0, W, H);
+    if (t >= half + OUT + SPREAD) { t = -1; return; }
+    g.fillStyle = getComputedStyle(homes[cur]).getPropertyValue('--c');
     for (let x = 0; x < n; x++) for (let y = 0; y < m; y++) {
-      let p = Math.max(0, Math.min(1, (t - (x + y) / (n + m - 2) * SPREAD) / DUR));
-      p = p * p * (3 - 2 * p);
-      const k = Math.abs(Math.cos(Math.PI * p)), sw = s + .6, sh = Math.min(s + .6, H - y * s);
-      if (sh <= 0) continue;
-      g.drawImage(p < .5 ? from : to, x * s * D, y * s * D, Math.min(sw, W - x * s) * D, sh * D, x * s + s * (1 - k) / 2, y * s, Math.min(sw, W - x * s) * k, sh);
+      const wait = (x + y) / (n + m - 2) * SPREAD;
+      const k = t < half ? Math.min(1, (t - wait) / IN) : 1 - Math.max(0, (t - half - wait) / OUT);
+      if (k > 0) g.fillRect(x * s + s * (1 - k) / 2, y * s + s * (1 - k) / 2, s * k + .6, s * k + .6);
     }
-    if (t >= DUR + SPREAD) { t = -1; still(); }
   };
+  place(); settle();
 
   /* ---- rows: patch fill and small pictures ---- */
-  const thumbs = rows.map((a, i) => {
-    a.classList.add('index-row', 'index-c' + i);
+  rows.forEach((a, i) => {
+    a.classList.add('index-row');
     const fill = document.createElement('span'); fill.className = 'index-fill'; fill.setAttribute('aria-hidden', 'true');
     const th = document.createElement('canvas'); th.className = 'index-thumb'; th.setAttribute('aria-hidden', 'true');
     a.prepend(fill); a.append(th);
@@ -153,10 +151,9 @@ addEventListener('DOMContentLoaded', () => {
       if (fill.dataset.size === cols + 'x' + lines) return; fill.dataset.size = cols + 'x' + lines;
       let out = '';
       for (let y = 0; y < lines; y++) for (let x = 0; x < cols; x++)
-        out += `<i style="left:${x * S}px;top:${y * S}px;transition-delay:${Math.round(x / cols * 230 + (x * 7 + y * 5) % 4 * 14)}ms"></i>`;
+        out += `<i style="left:${x * S}px;top:${y * S}px;animation-delay:${Math.round(x / cols * 230 + (x * 7 + y * 5) % 4 * 14)}ms"></i>`;
       fill.innerHTML = out;
     }).observe(a);
-    return th;
   });
   const mark = i => rows.forEach((a, k) => a.classList.toggle('index-on', k === i));
 
@@ -170,11 +167,12 @@ addEventListener('DOMContentLoaded', () => {
     a.addEventListener('pointerleave', () => { if (narrow.matches) a.classList.remove('index-on'); });
   });
   root.addEventListener('pointerdown', () => { auto = false; });
-  narrow.addEventListener('change', () => { if (narrow.matches) mark(-1); else mark(cur); });
+  panel.addEventListener('pointerenter', () => { auto = false; });      // someone is reading
+  narrow.addEventListener('change', () => { place(); if (narrow.matches) mark(-1); else mark(cur); });
   if (!narrow.matches) mark(0);
   Site.loop(root, dt => {
     if (narrow.matches) return;
-    if (t >= 0) flip(dt);
-    if (auto && (idle += dt) > 2800) { idle = 0; at = (at + 1) % rows.length; mark(at); show(at); }
+    if (t >= 0) wave(dt);
+    if (auto && (idle += dt) > 6500) { idle = 0; at = (at + 1) % rows.length; mark(at); show(at); }
   });
 });
