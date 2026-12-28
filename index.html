@@ -85,8 +85,8 @@
     <li class="index-c3"><a href="#imaging" aria-describedby="brief-imaging"><b>Medical image models</b><span>Recognising skin lesions in poor photos, and an app for retina photos</span><i>2025</i></a>
       <div class="brief" id="brief-imaging">
         <p class="brief-lead">Keeps skin lesion classification accurate on damaged photos, and sorts retina photos by disease.</p>
-        <ul><li>87.1% accuracy on clean images, with 95–⁠100% of that kept under noise, blur and JPEG compression.</li><li>I led the research team and presented the work at ICACIT 2025.</li><li>The retina app was built with 23,420 photos and gives a class, a confidence value and a PDF report.</li></ul>
-        <ul class="tech" aria-label="Built with"><li>PyTorch</li><li>timm</li><li>scikit-learn</li><li>TensorFlow</li><li>Keras</li><li>Streamlit</li></ul>
+        <ul><li>87.1% accuracy on clean images, with 95–⁠100% of that kept under noise, blur and JPEG compression.</li><li>I led the research team and presented the work at ICACIT 2025.</li><li>The retina app’s network was trained on about 50,000 photos and gives a class, a confidence value and a PDF report.</li></ul>
+        <ul class="tech" aria-label="Built with"><li>PyTorch</li><li>timm</li><li>scikit-learn</li><li>TensorFlow</li><li>Keras</li><li>OpenCV</li><li>Streamlit</li></ul>
       </div>
     </li>
     <li class="index-c4"><a href="#risk" aria-describedby="brief-risk"><b>Risk ratings for AI agents</b><span>Entry for the SemEval-2027 research competition</span><i>Since Nov 2026</i></a>
@@ -150,8 +150,8 @@
   <div class="stage" id="demo-imaging" role="group" aria-label="Demo: an image cut into patches and damaged in different ways"></div>
   <div class="cols">
     <div><h3>Noise-aware attention masking for vision transformers</h3><p>From January to June 2025 I led a research team developing a noise-aware attention masking method for Vision Transformers (ViT), to keep skin lesion classification robust under image corruption. I designed a Noise Score Predictor (NSP) that scores the patch embeddings of a pretrained ViT and applies adaptive soft masks to suppress noisy patches. We evaluated it under Gaussian noise, blur, JPEG compression and salt-and-pepper noise: 87.1% accuracy on clean images, and 95–⁠100% of that retained under corruption.</p></div>
-    <div><h3>Retina photo app</h3><p>A bachelor’s project by a team of four. We used 23,420 retina photos, most to train a convolutional network and the rest to check it, and put the network in an app: upload several photos, see the predicted class and confidence for each, and download a PDF report. It is a student project, not a medical device.</p></div>
-    <div><h3>My part</h3><p>I was team lead on the skin lesion paper and presented the work at ICACIT 2025. PyTorch, timm and scikit-learn for the paper; TensorFlow, Keras and Streamlit for the retina app.</p></div>
+    <div><h3>Retina photo app</h3><p>A bachelor’s project by a team of four. We built the whole system from scratch, from preparing the photos with OpenCV to the finished app. A convolutional network was trained on about 50,000 retina photos. In the app you can upload several photos, see the predicted class and confidence for each, and download a PDF report. It is a student project, not a medical device.</p></div>
+    <div><h3>My part</h3><p>I was team lead on the skin lesion paper and presented the work at ICACIT 2025. PyTorch, timm and scikit-learn for the paper; TensorFlow, Keras, OpenCV and Streamlit for the retina app.</p></div>
   </div>
 </section>
 <section id="risk" class="project plain">
@@ -190,7 +190,7 @@
     <caption>So far</caption>
     <tbody>
       <tr><th scope="row">Oct 2026 to now</th><td><b>M.Sc. Computer Science</b>University of Regensburg</td></tr>
-      <tr><th scope="row">Mar 2025 to Feb 2026</th><td><b>AI intern, Codinza Tech &amp; Digital Solutions</b>Camera system that notices drowsy or distracted drivers. I helped prepare the driving footage and made the models fast enough for a Jetson Nano and a Raspberry Pi, at about 30&nbsp;ms per frame.</td></tr>
+      <tr><th scope="row">Mar 2025 to Feb 2026</th><td><b>AI intern, Codinza Tech &amp; Digital Solutions</b>Real-time camera system that notices drowsy, distracted or unsafe driving. I built the face and eye-closure analysis that spots microsleep, curated over 1,000 hours of driving footage, and made the models fast enough for a Jetson Nano and a Raspberry Pi, at about 30&nbsp;ms per frame.</td></tr>
       <tr><th scope="row">2022 to 2026</th><td><b>B.Tech. Computer Science and Engineering</b>Technocrats Institute of Technology, Bhopal</td></tr>
     </tbody>
   </table>
